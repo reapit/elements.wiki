@@ -32,6 +32,7 @@ With this in mind, please keep the guidelines below in mind when contributing. I
 * Many of our users do not work with React and as such, will use the classes like Bootstrap. Clearly, they will not get the full benefits however, always keep in mind offering an "MVP" experience for non-React devs, where they can add their own JS to toggle classes on and off in whatever framework to re-create the React experience.
 * React Shorthands vs Component Trees. Following the above whist we want a good non-react experience, when using React, we want to reduce the amount of code teams write. A solid approach to this is to export both individual classes / linaria tags, and a React Short hand component that adds additional presentational functionality. This approach means we can offer an "MVP" for non-react users or, users that want more flexibility and a "batteries included" component for the typical React use case, with config options as props.
 * Mobile first support - all components should be functional at all resolutions. Please try to follow a mobile-first approach to writing media queries, with the queries modifying the base mobile CSS at each larger resolution.
+* Accessibility - this is an area the library requires remediation. There are tickets in the backlog to add Storybook accessibility testing to the stack. In the interim, please follow a "good citizen" principle when working on the project and if you can see an accessibility improvement you can make, please do so and include in your PR.
 
 ### Component Syntax
 
@@ -69,8 +70,6 @@ Non-React users can then just add the classes to their markup seen in the render
 
 ### Code Style & Tests
 
-* ESLint & Prettier
-* Jest Tests
-* Storybook docs
-
-### Accessibility
+* Code style can be divisive and is a largely unproductive debate. Aside from the functional guidelines above we don't enforce a style guide, beyond adhering to ESLint and Prettier standards included in PR checks. Beyond this, we just ask that contributors look at the library as is and try to stick to the conventions already implemented. **Convention and consistency over conjecture!**
+* The project is heavily unit tested using Jest. Whilst we do not enforce any code coverage levels, the expectation is that any code changes or additions have appropriate test coverage included for the change requested.
+* Storybook docs - many developers internally and externally use these docs, please use the existing docs as a guide as to the level of detail expected for each story.
