@@ -37,5 +37,5 @@ Mentioned in the diagram are four separate deployed storybook environments, repr
 
 * [Dev Latest](https://elements.dev.paas.reapit.cloud/?path=/story/welcome--page). Changes merged into `main` will be deployed here for validation and testing ahead of a `latest` release.
 * [Dev Beta](https://elements-beta.dev.paas.reapit.cloud/?path=/story/welcome--page). Changes merged into `beta` will be deployed here for validation and testing ahead of a `beta` release.
-* [Prod Latest](https://elements.reapit.cloud/?path=/story/welcome--page). The main Elements storybook, with the latest prod version.
-* [Dev Beta](https://elements-beta.prod.paas.reapit.cloud/?path=/story/welcome--page). The latest beta Elements storybook.
+* [Prod Latest](https://elements.reapit.cloud/?path=/story/welcome--page). The main Elements storybook, with the latest prod version - will be deployed here after a `prod` release.
+* [Dev Beta](https://elements-beta.prod.paas.reapit.cloud/?path=/story/welcome--page). The latest beta Elements storybook - will be deployed here after a `beta` release.
