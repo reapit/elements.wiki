@@ -23,15 +23,49 @@ We recognise that there are many use-cases for Elements. Many teams will have th
 
 > The core goal of Elements is to implement the Reapit Design System
 
-With this in mind, please keep the following guidelines in mind when contributing:
+With this in mind, please keep the guidelines below in mind when contributing. In all cases, the codebase should serve as a reference point since they are well established patterns.
 
 * Try to avoid using JS where there are native HTML and CSS options - users can decide if they want a "fancy" date-picker or select box and implement themselves - our aim is to offer a styled native input.
 * Keep in mind compatibility with other common libraries. React Hook Form for example is used extensively internally and leverages passing refs to the underlying HTML element - we should ensure we don't break this compatibility by ensuring form inputs behave as if they were standard native react tags.
 * Extend the HTML interface - similarly to the above, where a Component returns a native element eg an input, the interface of the component should extend the default props of the native tag eg `interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> { }`. This ensures you can pass any valid input prop to your Elements Input using the `{...rest}` operator. 
-* Rely on callback props
+* Rely on callback props. Beyond presentational JavaScript, we want to allow users to have the flexibility to implement their own business logic, and if necessary, maintain their own wrapper around Elements e.g. pagination controls or nav bars. As such, try to ensure you are passing appropriate callbacks to components as props that allow enough flexibility to customise the component behaviour.
 * Many of our users do not work with React and as such, will use the classes like Bootstrap. Clearly, they will not get the full benefits however, always keep in mind offering an "MVP" experience for non-React devs, where they can add their own JS to toggle classes on and off in whatever framework to re-create the React experience.
+* React Shorthands vs Component Trees. Following the above whist we want a good non-react experience, when using React, we want to reduce the amount of code teams write. A solid approach to this is to export both individual classes / linaria tags, and a React Short hand component that adds additional presentational functionality. This approach means we can offer an "MVP" for non-react users or, users that want more flexibility and a "batteries included" component for the typical React use case, with config options as props.
+* Mobile first support - all components should be functional at all resolutions. Please try to follow a mobile-first approach to writing media queries, with the queries modifying the base mobile CSS at each larger resolution.
 
 ### Component Syntax
+
+When using an Elements React Component, you are essentially importing a series of JSX elements with classes added to them - see above regarding Linaria.
+
+Base styles are largely handled by `PascalCased` react components, whereas modifiers are handled by standalone `camelCased` classes that are applied using the `className` prop.
+
+All of out component and class names are then `kebab-cased` by the compiler for use in your code.
+
+By convention **all** classes are prefixed by the `el-` modifier, to avoid conflicting with any other similar CSS classes you may have on your page.
+
+Take the contrived example below;
+
+```tsx
+import { FooBar, elFooMod } from '@reapit/elements'
+
+const MyComponent = () => <FooBar className={elFooMod}>My cool content</FooBar>
+```
+
+This will render your cool content like this:
+
+```html
+<div class="el-foo-bar el-foo-mod">My cool content</div>
+```
+
+The styled component base has provided you the `.el-foo-bar` class and the modifier has applied `.el-foo-mod` as an additional style.
+
+In all the stories we expose all classes as React components, bundled together for convenience, plus the raw css classes as JSX components, and the compiled css classes - this gives the developer maximum flexibility over how to implement Elements.
+
+> Don't forget to export your component from the root manifest index.ts file or it won't be included in the NPM package!
+
+We also ship a number of helper classes to handle things like `flexbox` sizing and `spacing` with margins and padding. 
+
+Non-React users can then just add the classes to their markup seen in the rendered markup `canvases` on each page of the docs.
 
 ### Code Style & Tests
 
