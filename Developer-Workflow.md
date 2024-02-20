@@ -18,13 +18,14 @@ Any incremental breaking changes will will be published to NPM using the `--beta
 
 You can install the latest beta using `yarn add @reapit/elements@beta` or `npm install @reapit/elements@beta`, with the caveat that you will likely have to make some updates to your app.
 
-## Branches & CI / CD
+## Branches, Releases & CI / CD
 
 There are two protected branches in the project, `main` and `beta`, mapping to the `--latest` and `--beta` release trains above.
 
 * When contributing to the project, developers should consider if their feature or bug fix contains any breaking changes. If so, they should check out and branch off `beta` and if not, they should branch off `main`.
 * From there, having completed their code changes, developers should raise a PR against their originating branch for peer review. A Github Actions workflow will kick in to validate `test`, `lint`, `build`, and `check` processes for the package as well as run Snyk code checks.
 * Assuming the PR is validated, merging into the protected branch will deploy to the appropriate dev environment (below), for validation by the Design & Product team ahead of release.
+* Having been validated at the previous step, a member of the core team can create a release from the Github Releases page. **For `--beta` releases, they should be marked `Set as a pre-release`, for `--latest` releases, should be marked as `Set as the latest release`**
 
 ## Environments
 
