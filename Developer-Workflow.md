@@ -25,10 +25,17 @@ There are two protected branches in the project, `main` and `beta`, mapping to t
 * When contributing to the project, developers should consider if their feature or bug fix contains any breaking changes. If so, they should check out and branch off `beta` and if not, they should branch off `main`.
 * From there, having completed their code changes, developers should raise a PR against their originating branch for peer review. A Github Actions workflow will kick in to validate `test`, `lint`, `build`, and `check` processes for the package as well as run Snyk code checks.
 * Assuming the PR is validated, merging into the protected branch will deploy to the appropriate dev environment (below), for validation by the Design & Product team ahead of release.
-* Having been validated at the previous step, a member of the core team can create a release from the Github Releases page. **For `--beta` releases, they should be marked `Set as a pre-release`, for `--latest` releases, should be marked as `Set as the latest release`**
+* Having been validated at the previous step, a member of the core team can create a release from the Github Releases page. 
+
+**Important** For `--beta` releases, when creating the release, they should be marked `Set as a pre-release`, for `--latest` releases, should be marked as `Set as the latest release`. This will determine whether the appropriate NPM flags and environment is specified in the Github workflow.
+
+* Following a release, a PR will be raised to bump the version to the latest in the package.json of the appropriate originating branch. For `--latest` releases, another PR will be raised against `beta` to prevent `latest` features being omitted from `beta`. If for any reason this PR fails, please PR the `--latest` release tag into `beta` manually.
 
 ## Environments
 
 Mentioned in the diagram are four separate deployed storybook environments, representative of the various stages of the process below:
 
-* [Dev Latest](https://elements.dev.paas.reapit.cloud/?path=/story/welcome--page) 
+* [Dev Latest](https://elements.dev.paas.reapit.cloud/?path=/story/welcome--page). Changes merged into `main` will be deployed here for validation and testing ahead of a `latest` release.
+* [Dev Beta](https://elements-beta.dev.paas.reapit.cloud/?path=/story/welcome--page). Changes merged into `beta` will be deployed here for validation and testing ahead of a `beta` release.
+* [Prod Latest](https://elements.reapit.cloud/?path=/story/welcome--page). The main Elements storybook, with the latest prod version.
+* [Dev Beta](https://elements-beta.prod.paas.reapit.cloud/?path=/story/welcome--page). The latest beta Elements storybook.
