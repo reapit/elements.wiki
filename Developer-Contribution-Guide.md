@@ -1,5 +1,3 @@
-## Code Style & Tests
-
 ## Concepts & Conventions
 
 ### Presentational & Generic
@@ -12,5 +10,5 @@
 
 ### Non-React Devs
 
-
+## Code Style & Tests
 
