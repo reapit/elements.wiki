@@ -19,16 +19,24 @@ As such, we settled on an almost zero dependency approach. There are some edge e
 
 ### Presentational, Native First & Generic
 
-We recognise that there are many use-cases for Elements. Many teams will have their own behaviours they will wish to implement, will have their own preferred libraries for tasks like building forms and will want to extend functionality to suit their application.
+We recognise that there are many use-cases for Elements. Many teams will have their own behaviours they will wish to implement, will have their own preferred libraries for tasks like building forms and will want to extend functionality to suit their application. A core principle of the library is therefore to focus on the presentational over the functional.
 
 > The core goal of Elements is to implement the Reapit Design System
 
+With this in mind, please keep the following guidelines in mind when contributing:
 
+* Try to avoid using JS where there are native HTML and CSS options - users can decide if they want a "fancy" date-picker or select box and implement themselves - our aim is to offer a styled native input.
+* Keep in mind compatibility with other common libraries. React Hook Form for example is used extensively internally and leverages passing refs to the underlying HTML element - we should ensure we don't break this compatibility by ensuring form inputs behave as if they were standard native react tags.
+* Extend the HTML interface - similarly to the above, where a Component returns a native element eg an input, the interface of the component should extend the default props of the native tag eg `interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> { }`. This ensures you can pass any valid input prop to your Elements Input using the `{...rest}` operator. 
+* Rely on callback props
+* Many of our users do not work with React and as such, will use the classes like Bootstrap. Clearly, they will not get the full benefits however, always keep in mind offering an "MVP" experience for non-React devs, where they can add their own JS to toggle classes on and off in whatever framework to re-create the React experience.
 
 ### Component Syntax
 
-### Accessibility
-
-### Non-React Devs
-
 ### Code Style & Tests
+
+* ESLint & Prettier
+* Jest Tests
+* Storybook docs
+
+### Accessibility
