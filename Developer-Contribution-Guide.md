@@ -21,7 +21,7 @@ As such, we settled on an almost zero dependency approach. There are some edge e
 
 We recognise that there are many use-cases for Elements. Many teams will have their own behaviours they will wish to implement, will have their own preferred libraries for tasks like building forms and will want to extend functionality to suit their application.
 
-| The core goal of Elements is to implement the Reapit Design System
+> The core goal of Elements is to implement the Reapit Design System
 
 
 
