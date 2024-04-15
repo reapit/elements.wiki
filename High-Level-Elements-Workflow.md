@@ -4,5 +4,6 @@ When making a feature request, reporting a bug or, when a new feature is added a
 
 ## Process Diagram
 
-![Elements Workflow](https://github.com/reapit/elements/assets/4630495/b9d88700-6a97-4b15-87e9-e0e492b752d5)
+![Elements Workflow (1)](https://github.com/reapit/elements/assets/4630495/355fb804-984b-4d89-ab69-11459065af16)
+
 
