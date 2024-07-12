@@ -70,6 +70,33 @@ Non-React users can then just add the classes to their markup seen in the render
 
 ### Code Style & Tests
 
-* Code style can be divisive and is a largely unproductive debate. Aside from the functional guidelines above we don't enforce a style guide, beyond adhering to ESLint and Prettier standards included in PR checks. Beyond this, we just ask that contributors look at the library as is and try to stick to the conventions already implemented. **Convention and consistency over conjecture!**
+* Code style can be divisive and is a largely unproductive debate. Aside from the functional guidelines above we don't enforce a style guide, beyond adhering to ESLint and Prettier standards included in PR checks. Beyond this, we just ask that contributors look at the library as is and try to stick to the conventions already implemented.
 * The project is heavily unit tested using Jest. Whilst we do not enforce any code coverage levels, the expectation is that any code changes or additions have appropriate test coverage included for the change requested.
 * Storybook docs - many developers internally and externally use these docs, please use the existing docs as a guide as to the level of detail expected for each story.
+
+### v5 Component Refactoring
+
+From July '24 until completion of a v5 release candidate, we are conducting a methodical refactor of each component to achieve:
+
+* Design system parity: The aim is to be 100% compliant with the Reapit Design System
+* Code consistency: 
+* Introduce patterns: 
+
+#### Component Checklist
+
+Each component will have its own ticket for refactor. Any ticket in the "TODO" column on the Kanban board is considered ready for dev by the Product and Design team, and can be picked up by any developer in the team. Similarly, any ticket in "To Review" is still awaiting finalised specification and will be moved to "TODO" when ready.
+
+Each ticket will have a specification and follow the same [basic template pattern](https://github.com/reapit/elements/issues/new?assignees=&labels=v5%2C+feature&projects=&template=v5-component.md&title=v5+component+refactor%3A+) - the spec will include, where relevant:
+
+- **Is new component or existing?**
+- Is the component being re-named?
+- Is the component design signed off by product and design?
+- Guide to component structure & documentation in storybook:
+- Link to DS in Figma:
+- Link to Elements Audit in Figma:
+- Additional behavioural specification:
+- Accessibility requirements:
+
+Developers picking up a ticket should follow the developer checklist to ensure all development tasks are completed prior to requesting a pull request.
+
+#### Breaking Changes
