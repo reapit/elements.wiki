@@ -83,9 +83,9 @@ At the next level up, the main directories are as follows (reference the Accordi
 - `<<component-name>>.tsx` - the main React component molcule, complete with any auxiliary functions that handle behaviour
 - `<<component-name>>.atoms.tsx` - where the main component is made up of composed atoms that you wish to also export to allow maximum developer flexibility
 - `<<component-name>>.story.tsx` - the rendered components to be included in the documentation `.mdx` file
-
+- `<<component-name>>.mdx` - the docs for the component rendering the story variants
 - `__tests__` - directory containing relevant jest unit tests, one file per file, following the same naming convention as the tested file, but with the `.test.ts` suffix
-
+**Hooks:** 
 
 ### Documenting Components
 
