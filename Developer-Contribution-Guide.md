@@ -70,6 +70,23 @@ Non-React users can then just add the classes to their markup seen in the render
 
 ### Project Structure Conventions
 
+With the v5 release refactor, we aim to achieve a consistent project structure for each component exported from the library, building developer familiarity and consistent separation of concerns. 
+
+At the highest level, everything exported from the project lives in the `/src` directory, where there is an `index.ts` file that is the entry point when the library is compiled for NPM distribution. When adding a new component, it's own `index.ts` should be added to the main index or it will not be included in the distributed lib.
+
+At the next level up, the main directories are as follows (reference the Accordion component as an example):
+
+**Components:** Each component in Storybook has it's own subdirectory within, containing;
+- `index.ts` - a barrel file exporting every component, type, function and style you wish to export from the main lib
+- `styles.ts` - containing all the component specific linaria components / classes being exported
+- `types.ts` - containing the component interfaces and defined types to be exported
+- `<<component-name>>.tsx` - the main React component molcule, complete with any auxiliary functions that handle behaviour
+- `<<component-name>>.atoms.tsx` - where the main component is made up of composed atoms that you wish to also export to allow maximum developer flexibility
+- `<<component-name>>.story.tsx` - the rendered components to be included in the documentation `.mdx` file
+
+- `__tests__` - directory containing relevant jest unit tests, one file per file, following the same naming convention as the tested file, but with the `.test.ts` suffix
+
+
 ### Documenting Components
 
 ### Code Style & Tests
@@ -78,13 +95,13 @@ Non-React users can then just add the classes to their markup seen in the render
 * The project is heavily unit tested using Jest. Whilst we do not enforce any code coverage levels, the expectation is that any code changes or additions have appropriate test coverage included for the change requested.
 * Storybook docs - many developers internally and externally use these docs, please use the existing docs as a guide as to the level of detail expected for each story.
 
-### v5 Component Refactoring
+## v5 Component Refactoring
 
 From July '24 until completion of a v5 release candidate, we are conducting a methodical refactor of each component to achieve:
 
-* Design system parity: The aim is to be 100% compliant with the Reapit Design System
-* Code consistency: 
-* Introduce patterns: 
+* Design system parity: The aim is to be 100% compliant with the Reapit Design System where possible. There will likely be some edge cases, for example the Material UI datepicker used by the Design Team can be used internally but would not be part of Elements. 
+* Code consistency: Whilst the codebase is relatively uniform, developer experience would be improved for both users and contributors if the codebase were harmonised.
+* Introduce patterns: We have typically been good at documenting component atoms and molecules, however, we are far less good at documenting how users should implement pages and solve problems. For this version, we will bring a patterns section to the docs that will serve as a developer guide for common UI problems.
 
 ### Component Specification
 
@@ -138,3 +155,5 @@ Developers picking up a ticket should follow the developer checklist to ensure a
 - [ ] Changelog updated to reflect a single beta version per component ideally.
 
 ### Breaking Changes
+
+
