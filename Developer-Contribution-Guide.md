@@ -68,6 +68,10 @@ We also ship a number of helper classes to handle things like `flexbox` sizing a
 
 Non-React users can then just add the classes to their markup seen in the rendered markup `canvases` on each page of the docs.
 
+### Project Structure Conventions
+
+### Documenting Components
+
 ### Code Style & Tests
 
 * Code style can be divisive and is a largely unproductive debate. Aside from the functional guidelines above we don't enforce a style guide, beyond adhering to ESLint and Prettier standards included in PR checks. Beyond this, we just ask that contributors look at the library as is and try to stick to the conventions already implemented.
@@ -82,21 +86,55 @@ From July '24 until completion of a v5 release candidate, we are conducting a me
 * Code consistency: 
 * Introduce patterns: 
 
-#### Component Checklist
+### Component Specification
 
 Each component will have its own ticket for refactor. Any ticket in the "TODO" column on the Kanban board is considered ready for dev by the Product and Design team, and can be picked up by any developer in the team. Similarly, any ticket in "To Review" is still awaiting finalised specification and will be moved to "TODO" when ready.
 
 Each ticket will have a specification and follow the same [basic template pattern](https://github.com/reapit/elements/issues/new?assignees=&labels=v5%2C+feature&projects=&template=v5-component.md&title=v5+component+refactor%3A+) - the spec will include, where relevant:
 
 - **Is new component or existing?**
+
+_The vast majority of components will be pre-existing in the library however, in some cases a new component may be required_
+
 - Is the component being re-named?
+
+_At this release, some components will be re-named to align with the Design System naming conventions, for example, `Nav` will become `AppBar` in the v5 release_
+
 - Is the component design signed off by product and design?
+
+_This is just to inform developers that a ticket is ready for dev. If a given component is required and this is not signed off, reach out to the Product & Design teams in the first instance to determine progress_
+
 - Guide to component structure & documentation in storybook:
+
+_A link to this guide, for ease of reference_
+
 - Link to DS in Figma:
+
+_A direct link to the relevant component design in the Figma Design System_
+
 - Link to Elements Audit in Figma:
+
+_If the component is pre-existing, the Design Team will have audited the component with detailed notes on any changes that need to be made to align with the Design System - this section will direct link to the audit notes in Figma_
+
 - Additional behavioural specification:
+
+_Any additional notes for the developer - perhaps there is an animation to implement, or there needs to be a breakdown of the component into atoms and a composed React version_
+
 - Accessibility requirements:
+
+_Whilst a lot of work has been done to improve accessibility in the library recently, v5 gives us an opportunity to implement best practice in this area. Relevant links to specifications for each component will be supplied_
+
+### Developer Checklist
 
 Developers picking up a ticket should follow the developer checklist to ensure all development tasks are completed prior to requesting a pull request.
 
-#### Breaking Changes
+- [ ] Styles alignment between Design System and Elements as per above.
+- [ ] Check design tokens in Figma and implement CSS variable tokens if available for relevant component
+- [ ] Align with accessibility standards / spec as per above.
+- [ ] If relevant, break down component into `Styles Only` and `React` component structures
+- [ ] Ensure all variants of components are documented as appropriate 
+- [ ] Ensure unit test coverage is adequate for component
+- [ ] Update documentation in MDX file as per guidelines
+- [ ] Changelog updated to reflect a single beta version per component ideally.
+
+### Breaking Changes
