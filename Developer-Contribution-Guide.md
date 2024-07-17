@@ -240,7 +240,7 @@ _Again, refer to this guide_
 
 - [ ] Ensure unit test coverage is adequate for component
 
-_There are no fixed rules around coverage but generally more is preferred - all components should have adequate coverage based on reasonable developer discretion
+_There are no fixed rules around coverage but generally more is preferred - all components should have adequate coverage based on reasonable developer discretion_
 
 - [ ] Update documentation in MDX file as per guidelines
 
