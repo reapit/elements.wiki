@@ -214,15 +214,45 @@ _Whilst a lot of work has been done to improve accessibility in the library rece
 
 Developers picking up a ticket should follow the developer checklist to ensure all development tasks are completed prior to requesting a pull request.
 
-- [ ] Styles alignment between Design System and Elements as per above.
+- [ ] Styles alignment between Design System and Elements.
+
+_The most important task - adjust the styles and markup to be aligned as closely as possible with the DS_
+
 - [ ] Check design tokens in Figma and implement CSS variable tokens if available for relevant component
+
+_We now have syncing between design tokens defined in Figma and CSS variables in Elements. Where a design token is used in Figma, there should be a corresponding variable in the global library e.g. `--button-text-size`. If a relevant variable exists already, please implement it in your component.
+
 - [ ] Align with accessibility standards / spec as per above.
+
+_Where an accessibility spec is provided, attempt to implement best practice in your component. Use the accessibility tab in Storybook as an aid to this_
+
 - [ ] If relevant, break down component into `Styles Only` and `React` component structures
+
+_For more complex components, refer to the "Documenting Components" section above_
+
 - [ ] Ensure all variants of components are documented as appropriate 
+
+_Again, refer to this guide_
+
 - [ ] Ensure unit test coverage is adequate for component
+
+_There are no fixed rules around coverage but generally more is preferred - all components should have adequate coverage based on reasonable developer discretion
+
 - [ ] Update documentation in MDX file as per guidelines
-- [ ] Changelog updated to reflect a single beta version per component ideally.
+
+_Again, refer to this guide_
+
+- [ ] Changelog updated to reflect a single beta version per component ideally
+
+_Please add a new line item for a beta release to the changelog.mdx file, with a short summary of what has changed. Ideally, one beta release per component refactor to make implementation easier for teams_
 
 ### Breaking Changes
 
+From v3 to v4 of the library, we avoided any breaking changes to ensure a straightforward migration path for users to align with the new brand and achieve a decent level of parity with the design system.
+
+For v5, breaking changes will be necessary to achieve full parity but of course, tearing up or re-naming a given component will mean more refactoring for teams downstream.
+
+If you can perform a refactor without breaking component, class names, adding and removing props or renaming things, your colleagues will thank you later as they will have less work to do!
+
+In summary, best efforts to avoid changing things with downstream impact but the main goal should always be to develop the best library we can and align with the Design System. In doing this, inevitably there will be managed breaking changes and this is fine for the v5 release.
 
