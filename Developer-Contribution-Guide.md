@@ -146,15 +146,15 @@ Where a component is complex, like an `Accordion`, composed of atoms like `Accor
 
 **Styles Only Components** - everything is an atom, maximum flexibility, more code. Suitable for cross platform dev and when you need to do something non-vanilla. You will need to add all JS interactivity yourself.
 
-Each of the linaria classes are wrapped and exported as atoms, example here: https://github.com/reapit/elements/blob/3f642935482b9c45edc929d98c21ac1567999f24/src/components/accordion/basic/accordion.tsx
-Then can be composed as you like here: https://github.com/reapit/elements/blob/3f642935482b9c45edc929d98c21ac1567999f24/src/components/accordion/basic/accordion.stories.tsx
+Each of the linaria classes are wrapped and exported as atoms, [example here.](https://github.com/reapit/elements/blob/6fd3ee6908f68c1156da88396742e411766b3abc/src/components/accordion/accordion.atoms.tsx)
+Then can be composed as you like, [example here.](https://github.com/reapit/elements/blob/6fd3ee6908f68c1156da88396742e411766b3abc/src/components/accordion/accordion.stories.tsx#L22)
 
 In this scenario, if you want to override a style, you can just add a class to any of the atoms using the className prop, from whatever framework you like - css modules, sass, linaria, whatever - and they will be passed down to the underlying markup. Max flexibility.
 
 **React Components**, far less code, much more opinionated. Batteries included, all JS behaviours handled by the component, suitable only for React devs.
 
-We do the heavy lifting for you by adding the standard JS behaviour and vanilla markup in the composed component e.g. here: https://github.com/reapit/elements/blob/3f642935482b9c45edc929d98c21ac1567999f24/src/components/accordion/composed/accordion.tsx
-The things that change are just passed as props and handled by the composed component - it "just works" for the happy path: https://github.com/reapit/elements/blob/3f642935482b9c45edc929d98c21ac1567999f24/src/components/accordion/composed/accordion.stories.tsx
+We do the heavy lifting for you by adding the standard JS behaviour and vanilla markup in the composed component [e.g. here.](https://github.com/reapit/elements/blob/6fd3ee6908f68c1156da88396742e411766b3abc/src/components/accordion/accordion.tsx#L31)
+The things that change are just passed as props and handled by the composed component - it "just works" for the [happy path example.](https://github.com/reapit/elements/blob/6fd3ee6908f68c1156da88396742e411766b3abc/src/components/accordion/accordion.stories.tsx#L86) 
 
 In this scenario, far less code but also way less flexibility.
 
