@@ -250,6 +250,22 @@ _Again, refer to this guide_
 
 _Please add a new line item for a beta release to the changelog.mdx file, with a short summary of what has changed. Ideally, one beta release per component refactor to make implementation easier for teams_
 
+### Release Checklist
+
+As part of each ticket, assuming the developer checklist has been completed, the following steps apply:
+
+- [ ] Approved PR merged to main
+
+_One review from one of the team is required however, I would encourage two or more if the changes are complex_
+
+- [ ] Design & product review and feedback addressed by developer
+
+_Merging a PR triggers a beta dev release to https://elements-beta.dev.paas.reapit.cloud/ where it will be reviewed by the product and design teams and possibly remediation requested via the issue_
+
+- [ ] Beta release by product / engineering lead to next beta version
+
+_Assuming product and design sign off, the component can be released to beta using the developer workflow guide in these docs_
+
 ### Breaking Changes
 
 From v3 to v4 of the library, we avoided any breaking changes to ensure a straightforward migration path for users to align with the new brand and achieve a decent level of parity with the design system.
