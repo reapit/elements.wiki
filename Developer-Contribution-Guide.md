@@ -78,16 +78,85 @@ At the next level up, the main directories are as follows (reference the Accordi
 
 **Components:** Each component in Storybook has it's own subdirectory within, containing;
 - `index.ts` - a barrel file exporting every component, type, function and style you wish to export from the main lib
-- `styles.ts` - containing all the component specific linaria components / classes being exported
+- `styles.ts` - containing all the component specific Linaria components / classes being exported
 - `types.ts` - containing the component interfaces and defined types to be exported
-- `<<component-name>>.tsx` - the main React component molcule, complete with any auxiliary functions that handle behaviour
-- `<<component-name>>.atoms.tsx` - where the main component is made up of composed atoms that you wish to also export to allow maximum developer flexibility
+- `<<component-name>>.tsx` - the main React component molecule, complete with any auxiliary functions that handle behaviour
+- `<<component-name>>.atoms.tsx` - where the main component is made up of composed atoms that you wish to also export to allow maximum developer flexibility. It is also fine to have one atom per file, or an atoms directory at developer preference.
 - `<<component-name>>.story.tsx` - the rendered components to be included in the documentation `.mdx` file
 - `<<component-name>>.mdx` - the docs for the component rendering the story variants
 - `__tests__` - directory containing relevant jest unit tests, one file per file, following the same naming convention as the tested file, but with the `.test.ts` suffix
-**Hooks:** 
+**Hooks:** Any hooks and accompanying providers should be exported from a directory using the `use-<<feature-name>>` convention. As with components, hooks should have an index, story, mdx docs and tests per directory.
+**Patterns:** Patterns will be specified and documented as part of the design process. They will be composed of pre-existing components so only require a story and mdx file per pattern.
+**Storybook** This directory contains any helpers or documentation used to build the Storybook itself e.g. the changelog and welcome pages - nothing in this folder is included for distribution in the library itself.
+**Styles** A directory for miscellaneous styles like helpers, global styles and utility classes. These should be documented under a "Utilities" section of storybook. They do not require tests, but are exported by the main lib.
 
 ### Documenting Components
+
+When documenting components, we should always take a developer experience first approach - we are developers, documenting for other developers so try to adopt the mindset of documenting what you would find useful.
+
+Notes on usage from the Design Team are encouraged to be included, and as a minimum, a basic narrative around use case for each component as an intro to the docs.
+
+When writing stories, for simple single "atom" type components like a `Button` or single `Input` you will just need ensure developers can visualise all the available states / and / or props available. There are two approaches to this, both are valid.
+
+The first is to use controls, code example below, documenting a button.
+
+```ts
+export default {
+  title: 'Button',
+  component: Button,
+}
+
+// Using the args object, I can edit away in real time using any of the props using controls.
+export const Usage = {
+  args: {
+    intent: 'primary',
+    children: 'Button Text',
+  },
+}
+
+```
+
+In this example, the controls are all editable as per the screenshot below so whist the button started as a "primary" button, I can change it in live time to have intent "danger".
+
+<img width="624" alt="Screenshot 2024-07-17 at 16 02 46" src="https://github.com/user-attachments/assets/aac18c9a-fbab-4a6c-bd24-38337d968af3">
+
+The advantage of this is fewer stories and less documentation, however, you may prefer to create a separate story for each state. **This is totally valid too and up to developer preference.**
+
+For more complex, composed stories, like a `ButtonGroup` with `Buttons` rendered within, you will need to use the `render` syntax below:
+
+```ts
+export const Group = {
+  render: ({}) => (
+    <ButtonGroup>
+      <Button intent="primary">Primary</Button>
+      <Button intent="neutral">Default</Button>
+      <Button intent="danger">Danger</Button>
+    </ButtonGroup>
+  )
+}
+```
+
+This has the advantage of maximum flexibility on what you want to render within your story and is arguably more readable and familiar for future maintainers.
+
+Where a component is complex, like an `Accordion`, composed of atoms like `AccordionBody` and `AccordionTitle` we ask that you export and document, both the atomic "styles only" usage as well as the composed "batteries included" composed, React Component. The basic distinction in approaches is as follows:
+
+**Styles Only Components** - everything is an atom, maximum flexibility, more code. Suitable for cross platform dev and when you need to do something non-vanilla. You will need to add all JS interactivity yourself.
+
+Each of the linaria classes are wrapped and exported as atoms, example here: https://github.com/reapit/elements/blob/3f642935482b9c45edc929d98c21ac1567999f24/src/components/accordion/basic/accordion.tsx
+Then can be composed as you like here: https://github.com/reapit/elements/blob/3f642935482b9c45edc929d98c21ac1567999f24/src/components/accordion/basic/accordion.stories.tsx
+
+In this scenario, if you want to override a style, you can just add a class to any of the atoms using the className prop, from whatever framework you like - css modules, sass, linaria, whatever - and they will be passed down to the underlying markup. Max flexibility.
+
+**React Components**, far less code, much more opinionated. Batteries included, all JS behaviours handled by the component, suitable only for React devs.
+
+We do the heavy lifting for you by adding the standard JS behaviour and vanilla markup in the composed component e.g. here: https://github.com/reapit/elements/blob/3f642935482b9c45edc929d98c21ac1567999f24/src/components/accordion/composed/accordion.tsx
+The things that change are just passed as props and handled by the composed component - it "just works" for the happy path: https://github.com/reapit/elements/blob/3f642935482b9c45edc929d98c21ac1567999f24/src/components/accordion/composed/accordion.stories.tsx
+
+In this scenario, far less code but also way less flexibility.
+
+In the stories, please make the distinction between these two use cases by using the "Styles Only Usage" and "React Usage" naming convention as per below.
+
+<img width="310" alt="Screenshot 2024-07-17 at 15 53 39" src="https://github.com/user-attachments/assets/d6db39c7-a3c1-481f-9eb7-bbfe5223926b">
 
 ### Code Style & Tests
 
