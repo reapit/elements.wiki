@@ -84,10 +84,14 @@ At the next level up, the main directories are as follows (reference the Accordi
 - `<<component-name>>.atoms.tsx` - where the main component is made up of composed atoms that you wish to also export to allow maximum developer flexibility. It is also fine to have one atom per file, or an atoms directory at developer preference.
 - `<<component-name>>.story.tsx` - the rendered components to be included in the documentation `.mdx` file
 - `<<component-name>>.mdx` - the docs for the component rendering the story variants
-- `__tests__` - directory containing relevant jest unit tests, one file per file, following the same naming convention as the tested file, but with the `.test.ts` suffix
+- `__tests__` - directory containing relevant jest unit tests, one file per file, following the same naming convention as the tested file, but with the `.test.ts` suffix.
+
 **Hooks:** Any hooks and accompanying providers should be exported from a directory using the `use-<<feature-name>>` convention. As with components, hooks should have an index, story, mdx docs and tests per directory.
+
 **Patterns:** Patterns will be specified and documented as part of the design process. They will be composed of pre-existing components so only require a story and mdx file per pattern.
+
 **Storybook** This directory contains any helpers or documentation used to build the Storybook itself e.g. the changelog and welcome pages - nothing in this folder is included for distribution in the library itself.
+
 **Styles** A directory for miscellaneous styles like helpers, global styles and utility classes. These should be documented under a "Utilities" section of storybook. They do not require tests, but are exported by the main lib.
 
 ### Documenting Components
