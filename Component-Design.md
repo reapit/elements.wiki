@@ -5,10 +5,10 @@ Reapit Elements aims to be an implementation of the Reapit Design System, and si
 2. Elements helps consumers achieve UI and UX outcomes that are consistent with the Design System.
 
 To achieve the right balance, we need to take care when defining the API for a component.
-- A component with an overly _flexible_ API will typically allow for inconsistent usage and outcomes across consumers, but often allows evolution to occur more cheaply or quickly.
-- A component with an overly _constrained_ API will typically allow for very consistent outcomes across consumers, but may not permit much evolution to occur without significant cost.
+- A component with an overly _flexible_ API will typically allow for inconsistent usage and outcomes across consumers, but often allows evolution to occur more cheaply or quickly. Flexibility can also help different consumers integrate the Design System's components with their own technology choices.
+- A component with an overly _constrained_ API will typically allow for very consistent outcomes across consumers, but may not permit much evolution to occur without significant cost. Constrained component APIs can make the delivery of common patterns amongst different consumers using the same technology simpler to achieve.
 
-Understanding these two dimensions in the context of a Design System component library will help you better contribute to the design system itself, as well as write code for day-to-day feature delivery in consumers of the Design System that is more easily shared with other features in that consumer in future.
+Understanding these two dimensions in the context of a Design System component library will help you better contribute to the design system itself, as well as write code for day-to-day product features that is more easily shared with other features in future.
 
 Our goal is to design simple, composable components that help provide consistency and speed of delivery across Console’s web applications. In order to do that, here’s a set of principles that help us always be on that path.
 
