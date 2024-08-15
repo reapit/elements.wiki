@@ -98,7 +98,9 @@ At the next level up, the main directories are as follows (reference the Accordi
 
 When documenting components, we should always take a developer experience first approach - we are developers, documenting for other developers so try to adopt the mindset of documenting what you would find useful.
 
-Notes on usage from the Design Team are encouraged to be included, and as a minimum, a basic narrative around use case for each component as an intro to the docs.
+Notes on usage from the Design Team should form the first part of the docs for any component - these will be added to the ticket under the "design guidelines" section. You should export the relevant section from Figma as an SVG and include in the MDX file for the component. See the pattern in the [Accordion Component](https://github.com/reapit/elements/blob/main/src/components/accordion/accordion.mdx?plain=1#L9) as an example. See also [here](https://github.com/reapit/elements/blob/main/src/storybook/figma/index.tsx#L8) for how to add a new guidelines SVG to the project.
+
+Additionally, we have a Figma plugin in Storybook which inlines the original DS assets in a tab. See [here](https://github.com/reapit/elements/blob/main/src/storybook/figma/index.tsx#L8) for how to implement this.
 
 When writing stories, for simple single "atom" type components like a `Button` or single `Input` you will just need ensure developers can visualise all the available states / and / or props available. There are two approaches to this, both are valid.
 
