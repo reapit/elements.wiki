@@ -10,10 +10,10 @@ To achieve the right balance, we need to take care when defining the API for a c
 
 Understanding these two dimensions in the context of a Design System component library will help you better contribute to the design system itself, as well as write code for day-to-day product features that is more easily shared with other features in future.
 
-Our goal is to design simple, composable components that help provide consistency and speed of delivery across Console’s web applications. In order to do that, here’s a set of principles that help us always be on that path.
+Our goal is to design simple, composable components that help provide consistency and speed of delivery across Reapit's web applications. In order to do that, here’s a set of principles that help us always be on that path.
 
 - **Simplicity:** Strive to keep the component API fairly simple and show real use-cases for the component in the component’s story/documentation. Always prefer the composition of atomic components over configuration of a monolith.
-- **Composition:** Break down components into smaller parts with minimal props to keep complexity low, and compose them together. This will ensure that the styles and functionality are flexible and extensible. The common design patterns described in [Component Patterns](https://consolegroup.atlassian.net/wiki/spaces/DP/pages/1818755154/Component+Design+in+React#Component-Patterns) should be considered when deciding how best to break down a large component or compose smaller ones.
+- **Composition:** Break down components into smaller parts with minimal props to keep complexity low, and compose them together. This will ensure that the styles and functionality are flexible and extensible. The common design patterns described below should be considered when deciding how best to break down a large component or compose smaller ones.
 - **Naming Props:** We all know naming is the hardest thing in this industry. Generally, ensure a prop name is indicative of what it does and avoid coupling it to a specific UI element, that way, the UI representation of the component can change, without the component’s interface needing to as well.
 
 # React design patterns
